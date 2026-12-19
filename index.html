@@ -235,38 +235,40 @@
   .soon { margin: 2px 4px 6px; color: var(--muted); font-size: 14px; }
   .note { text-align: center; color: var(--muted); font-size: 12.5px; margin: 22px 0 0; }
 
-  /* Floating timer */
+  /* Floating timer: one yellow bar, controls centred together */
   .timer {
-    --t-soft: color-mix(in srgb, var(--sun) 24%, var(--surface));
+    --t-bg: color-mix(in srgb, var(--sun) 30%, var(--surface));
     position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
     bottom: calc(env(safe-area-inset-bottom) + 14px);
     width: min(440px, calc(100% - 28px));
-    display: flex; gap: 8px; padding: 8px; border-radius: 28px;
-    background: color-mix(in srgb, var(--surface) 84%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-    border: 1px solid var(--line);
-    box-shadow: 0 12px 34px rgba(38, 36, 63, .16);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 14px; border-radius: 26px;
+    background: var(--t-bg); color: var(--on-fill);
+    box-shadow: 0 10px 28px rgba(38, 36, 63, .18);
+    transition: background-color .25s;
   }
+  [data-theme="dark"] .timer { --t-bg: color-mix(in srgb, var(--sun) 90%, var(--surface)); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+  .timer.running { --t-bg: var(--sun); }
   .t-main {
-    flex: 1; display: flex; align-items: center; gap: 14px;
-    padding: 10px 16px; border-radius: 21px; border: 0;
-    background: var(--t-soft); text-align: left; cursor: pointer;
-    transition: background-color .25s, color .25s;
+    display: flex; align-items: center; gap: 14px;
+    padding: 4px 6px; border: 0; border-radius: 18px;
+    background: none; color: inherit; text-align: left; cursor: pointer;
   }
-  .t-icon { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--on-fill); transition: background-color .25s, color .25s; }
-  .t-icon svg { width: 15px; height: 15px; fill: currentColor; }
+  .t-icon { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--on-fill); transition: background-color .25s, color .25s; }
+  [data-theme="dark"] .t-icon { box-shadow: 0 0 0 2px color-mix(in srgb, var(--on-fill) 30%, transparent); }
+  .timer.running .t-icon { background: var(--on-fill); color: var(--sun); box-shadow: none; }
+  .t-icon svg { width: 16px; height: 16px; fill: currentColor; }
   .t-icon .i-pause { display: none; }
-  .t-read { display: flex; flex-direction: column; line-height: 1.05; }
+  .t-read { display: flex; flex-direction: column; line-height: 1.05; width: 140px; }
   .t-time { font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 600; }
-  .t-label { font-size: 12.5px; color: var(--muted); margin-top: 3px; transition: color .25s; }
-  .t-reset { width: 62px; flex: none; border-radius: 21px; border: 0; background: var(--surface-2); display: grid; place-items: center; cursor: pointer; }
-  .t-reset svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .t-reset:active, .t-main:active { transform: scale(.97); }
-
-  [data-theme="dark"] .timer { --t-soft: var(--surface-2); }
-  .timer.running .t-main { background: var(--sun); color: var(--on-fill); }
-  .timer.running .t-label { color: inherit; opacity: .8; }
-  .timer.running .t-icon { background: var(--on-fill); color: var(--sun); }
+  .t-label { font-size: 12.5px; margin-top: 3px; opacity: .75; }
+  .t-reset {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0;
+    background: color-mix(in srgb, var(--on-fill) 12%, transparent); color: inherit;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .t-reset svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .t-reset:active, .t-main:active { transform: scale(.96); }
   .timer.running .i-play { display: none; }
   .timer.running .i-pause { display: block; }
 
