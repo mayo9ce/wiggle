@@ -249,26 +249,29 @@
   }
   [data-theme="dark"] .timer { --t-bg: color-mix(in srgb, var(--sun) 90%, var(--surface)); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
   .timer.running { --t-bg: var(--sun); }
+  /* Three equal-edged columns so the time sits dead centre: [play] [time] [space for reset] */
   .t-main {
-    display: flex; align-items: center; gap: 14px;
+    flex: 1; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px;
     padding: 4px 6px; border: 0; border-radius: 18px;
-    background: none; color: inherit; text-align: left; cursor: pointer;
+    background: none; color: inherit; cursor: pointer;
   }
   .t-icon { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--on-fill); transition: background-color .25s, color .25s; }
   [data-theme="dark"] .t-icon { box-shadow: 0 0 0 2px color-mix(in srgb, var(--on-fill) 30%, transparent); }
   .timer.running .t-icon { background: var(--on-fill); color: var(--sun); box-shadow: none; }
   .t-icon svg { width: 16px; height: 16px; fill: currentColor; }
   .t-icon .i-pause { display: none; }
-  .t-read { display: flex; flex-direction: column; line-height: 1.05; width: 140px; }
+  .t-read { grid-column: 2; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.05; }
   .t-time { font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 600; }
   .t-label { font-size: 12.5px; margin-top: 3px; opacity: .75; }
   .t-reset {
+    position: absolute; right: 20px; top: 50%; translate: 0 -50%;
     width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0;
     background: color-mix(in srgb, var(--on-fill) 12%, transparent); color: inherit;
     display: grid; place-items: center; cursor: pointer;
   }
   .t-reset svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .t-reset:active, .t-main:active { transform: scale(.96); }
+  .t-reset:active { transform: scale(.94); }
+  .t-main:active .t-icon { transform: scale(.94); }
   .timer.running .i-play { display: none; }
   .timer.running .i-pause { display: block; }
 
